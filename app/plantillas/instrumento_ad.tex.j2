@@ -1,0 +1,984 @@
+((= ======================================================================
+   Plantilla genérica: Instrumento Técnico de Verificación A&D
+   Derivada de "pauta actualizada.txt" (diciembre 2026), sin datos de cliente.
+
+   Motor: Jinja2 con delimitadores compatibles con LaTeX:
+     bloques     ((* ... *))
+     variables   ((( ... )))
+     comentarios ((= ... =))
+   Todo valor que provenga del usuario o de la IA debe pasar por el filtro
+   |tex (escapa & % $ # _ { } ~ ^ \). Los textos fijos ya están en LaTeX.
+   ====================================================================== =))
+((*- macro parrafos(lista) -*))
+((*- if lista is string *))((( lista|tex )))((* else *))((* for p in lista *))((( p|tex )))((* if not loop.last *))
+
+((* endif *))((* endfor *))((* endif -*))
+((*- endmacro *))
+((*- macro celda(valor) -*))
+((*- if valor is string *))((( valor|tex )))((* else *))((( valor|map('tex')|join(' \\par ') )))((* endif -*))
+((*- endmacro *))
+\documentclass[11pt,letterpaper]{article}
+
+%================================================
+% PAQUETES
+%================================================
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
+\usepackage{ragged2e}
+\usepackage{hyperref}
+\usepackage{lastpage}
+\usepackage{amsmath}
+
+%================================================
+% CONFIGURACIÓN DE PÁGINA
+%================================================
+
+\geometry{
+    top=2.3cm,
+    bottom=2.3cm,
+    left=2.0cm,
+    right=2.0cm
+}
+
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.22}
+
+\definecolor{grisclaro}{RGB}{240,240,240}
+\definecolor{grisoscuro}{RGB}{80,80,80}
+\definecolor{grislimite}{RGB}{248,248,248}
+
+\hypersetup{
+    colorlinks=false,
+    pdfborder={0 0 0}
+}
+
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}p{#1}}
+
+%================================================
+% DATOS DEL INFORME
+%================================================
+
+\newcommand{\EmpresaEvaluada}{((( empresa|tex )))}
+\newcommand{\FechaRevision}{((( fecha_revision|tex )))}
+\newcommand{\Revisor}{((( revisor|tex )))}
+\newcommand{\AreaRevisora}{((( area_revisora|default('ACHS Servicios', true)|tex )))}
+
+%================================================
+% ENCABEZADO Y PIE DE PÁGINA
+%================================================
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\IfFileExists{Logo achs servicios.png}{
+    \lhead{\includegraphics[height=1.05cm]
+    {Logo achs servicios.png}}
+}{
+    \lhead{\footnotesize\textbf{ACHS Servicios}}
+}
+
+\rhead{\footnotesize Instrumento Técnico de Verificación A\&D}
+\cfoot{\footnotesize Página \thepage\ de \pageref{LastPage}}
+
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{35pt}
+
+\begin{document}
+
+\vspace*{0.5cm}
+
+\begin{center}
+
+{\Large\textbf{INSTRUMENTO TÉCNICO DE VERIFICACIÓN}}\\[0.15cm]
+
+{\large\textbf{Prevención y Control de Alcohol y Drogas}}\\[0.20cm]
+
+{\large ((( subtitulo|default('Revisión técnico-documental del Reglamento Interno de Orden, Higiene y Seguridad y antecedentes complementarios', true)|tex )))}\\[0.20cm]
+
+{\large\textbf{\EmpresaEvaluada}}\\[0.15cm]
+
+{\normalsize Programa de Alcohol y Drogas}\\[0.15cm]
+
+{\normalsize \FechaRevision}\\[0.3cm]
+
+\rule{\textwidth}{0.5pt}
+
+\end{center}
+
+%================================================
+\section*{1. Objetivo}
+%================================================
+
+El presente instrumento tiene por finalidad realizar una
+\textbf{revisión técnico-documental de los antecedentes que regulan
+la prevención y control del consumo de alcohol y drogas en
+\EmpresaEvaluada}, con el objeto de identificar su grado de
+desarrollo, consistencia interna, precisión técnica y trazabilidad.
+
+La evaluación considera el Reglamento Interno de Orden, Higiene
+y Seguridad y, cuando fueron proporcionados, los antecedentes
+complementarios individualizados en la sección de alcance.
+
+La revisión comprende las disposiciones preventivas, definiciones,
+responsabilidades, obligaciones, prohibiciones, mecanismos de
+selección, modalidades de control, matrices biológicas,
+metodologías de detección, puntos de corte, confirmación,
+contramuestra, cadena de custodia, confidencialidad y tratamiento
+de resultados.
+
+Adicionalmente, se incorpora un criterio específico destinado
+a verificar que los controles preventivos se encuentren
+estructurados bajo mecanismos aleatorios, objetivos y
+despersonalizados, disminuyendo la exposición del empleador
+a eventuales cuestionamientos asociados a discriminación,
+selección arbitraria, hostigamiento o persecución laboral.
+
+La presente evaluación corresponde a una
+\textbf{revisión técnico-documental} y no constituye una
+certificación de cumplimiento legal ni una autorización
+para implementar controles de alcohol y drogas.
+
+Las materias que requieren interpretación jurídica deberán
+ser validadas por el área legal competente.
+\newpage
+%================================================
+\section*{2. Alcance}
+%================================================
+
+La revisión considera los siguientes antecedentes:
+
+\begin{enumerate}[leftmargin=*]
+
+    \item ((( documento_principal.descripcion|tex ))).
+((* for d in documentos_complementarios|default([], true) *))
+    \item ((( d.descripcion|tex ))).
+((* endfor *))
+
+\end{enumerate}
+
+((* if alcance_parrafos *))
+((( parrafos(alcance_parrafos) )))
+((* endif *))
+
+((* if consideracion_especial *))
+%================================================
+\subsection*{2.1. Consideración metodológica especial}
+%================================================
+
+((( parrafos(consideracion_especial) )))
+((* endif *))
+
+%================================================
+\subsection*{((* if consideracion_especial *))2.2((* else *))2.1((* endif *)). Estándar técnico de aleatoriedad}
+%================================================
+
+Para efectos de la presente pauta, se considera que los
+controles preventivos ordinarios de alcohol y drogas
+deben realizarse mediante mecanismos de selección
+\textbf{aleatorios, objetivos, imparciales,
+despersonalizados y trazables}.
+
+La selección deberá efectuarse sobre un universo de
+trabajadores previamente definido, evitando la intervención
+discrecional de jefaturas, supervisores u otros representantes
+del empleador en la determinación individual de las personas
+que serán sometidas a control.
+
+La aplicación de controles masivos, universales o dirigidos
+se considera un \textbf{factor de riesgo técnico-documental},
+especialmente cuando no existe una justificación objetiva,
+proporcional y previamente establecida.
+
+Para efectos del estándar técnico de esta pauta, únicamente
+se consideran admisibles como excepciones a la selección
+aleatoria ordinaria:
+
+\begin{itemize}[leftmargin=*]
+
+    \item Controles por sospecha razonable o fundada,
+    sustentados en antecedentes objetivos, observables
+    y verificables.
+
+    \item Controles por flagrancia de consumo, sustentados
+    en hechos directamente constatados y debidamente
+    registrados.
+
+\end{itemize}
+
+Ambas excepciones deberán encontrarse expresamente
+reguladas tanto en el RIOHS como en el procedimiento
+específico de alcohol y drogas.
+
+La ocurrencia de un accidente o incidente no se considerará,
+por sí sola, una causal suficiente para exceptuar el
+mecanismo de selección aleatoria bajo el estándar técnico
+de esta pauta.
+
+Lo anterior se establece como un criterio preventivo de
+evaluación técnica y gestión de riesgos, sin perjuicio de
+las modalidades de control que pudieran resultar jurídicamente
+procedentes conforme a la legislación aplicable y a la
+validación del área legal competente.
+
+\vspace{0.2cm}
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.91\textwidth}
+\centering
+\vspace{0.15cm}
+
+\textbf{IMPORTANTE}
+
+\vspace{0.15cm}
+
+La presente revisión se circunscribe exclusivamente a
+las versiones documentales proporcionadas por \EmpresaEvaluada.
+
+La evaluación no acredita la implementación efectiva
+de los procedimientos, la vigencia formal del RIOHS
+ni la aprobación jurídica de las modalidades de control.
+
+\vspace{0.15cm}
+\end{minipage}
+}
+\end{center}
+
+\newpage
+
+%================================================
+\section*{3. Antecedentes de la revisión}
+%================================================
+
+\begin{longtable}{|L{4.5cm}|L{11.5cm}|}
+
+\hline
+\rowcolor{grisclaro}
+\textbf{Antecedente} & \textbf{Información} \\
+\hline
+
+Fecha de revisión &
+\FechaRevision \\
+\hline
+
+Empresa evaluada &
+\EmpresaEvaluada \\
+\hline
+
+Documento principal &
+((( documento_principal.nombre|tex ))). \\
+\hline
+((* for d in documentos_complementarios|default([], true) *))
+
+Documento complementario ((( loop.index ))) &
+((( d.nombre|tex ))). \\
+\hline
+((* endfor *))
+((* if codigo_documental *))
+
+Código documental &
+((( codigo_documental|tex ))). \\
+\hline
+((* endif *))
+
+RIOHS completo disponible &
+((( riohs_completo|tex ))) \\
+\hline
+((* if reglamento_contratistas *))
+
+Reglamento especial de contratistas &
+((( reglamento_contratistas|tex ))) \\
+\hline
+((* endif *))
+
+Materia específica &
+Prevención y control de alcohol y drogas en el
+ámbito laboral. \\
+\hline
+
+Revisor &
+\Revisor \\
+\hline
+
+Área &
+\AreaRevisora \\
+\hline
+
+Observaciones generales &
+((( observaciones_generales|default('Revisión exclusivamente técnico-documental. No se verificaron registros operacionales, contratos con laboratorios, actas de selección, validaciones jurídicas ni evidencias de ejecución.', true)|tex ))) \\
+\hline
+
+\end{longtable}
+
+%================================================
+\section*{4. Consideraciones metodológicas}
+%================================================
+
+La revisión se estructura sobre seis principios:
+
+\begin{enumerate}[leftmargin=*]
+
+    \item \textbf{Evaluación sobre evidencia documental.}
+
+    Cada determinación se sustenta en los antecedentes
+    proporcionados por la empresa evaluada.
+
+    \item \textbf{Distinción entre prevención y testeo.}
+
+    La existencia de obligaciones preventivas o
+    prohibiciones no se considera equivalente a la
+    existencia de un procedimiento técnico de control.
+
+    \item \textbf{Separación entre evaluación técnica
+    y validación jurídica.}
+
+    El instrumento identifica suficiencia, claridad,
+    consistencia y trazabilidad documental, sin sustituir
+    la revisión del área legal.
+
+    \item \textbf{Evaluación transversal del RIOHS.}
+
+    Se analiza la concordancia entre las disposiciones
+    específicas de alcohol y drogas y las obligaciones,
+    prohibiciones, sanciones y demás disposiciones generales.
+
+    \item \textbf{Coherencia entre instrumentos documentales.}
+
+    Se verifica la concordancia entre el RIOHS y los
+    antecedentes complementarios proporcionados.
+
+    \item \textbf{Aleatoriedad y prevención de arbitrariedad.}
+
+    Se evalúa que los controles preventivos ordinarios
+    se desarrollen bajo mecanismos aleatorios y
+    despersonalizados, restringiendo las excepciones
+    a circunstancias objetivas y expresamente reguladas.
+
+\end{enumerate}
+
+%================================================
+\section*{5. Criterios de evaluación}
+%================================================
+
+\begin{longtable}{|L{4.5cm}|L{11.5cm}|}
+
+\hline
+\rowcolor{grisclaro}
+\textbf{Resultado} & \textbf{Definición} \\
+\hline
+((* for r in pauta.resultados *))
+
+((( r.etiqueta|tex ))) &
+((( r.definicion|tex ))) \\
+\hline
+((* endfor *))
+
+\end{longtable}
+
+La clasificación asignada corresponde al estándar
+técnico de la presente pauta y no constituye, por sí
+misma, una declaración de cumplimiento o incumplimiento
+de la legislación vigente.
+
+\newpage
+
+%================================================
+\section*{6. Matriz de verificación}
+%================================================
+
+\begingroup
+
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{
+|C{0.55cm}
+|L{3.35cm}
+|C{1.55cm}
+|L{2.30cm}
+|L{3.80cm}
+|L{3.65cm}|
+}
+
+\hline
+\rowcolor{grisclaro}
+
+\textbf{N°} &
+\textbf{Criterio de verificación} &
+\textbf{Resultado} &
+\textbf{Evidencia} &
+\textbf{Observación} &
+\textbf{Recomendación} \\
+\hline
+
+\endfirsthead
+
+\hline
+\rowcolor{grisclaro}
+
+\textbf{N°} &
+\textbf{Criterio de verificación} &
+\textbf{Resultado} &
+\textbf{Evidencia} &
+\textbf{Observación} &
+\textbf{Recomendación} \\
+\hline
+
+\endhead
+((* for c in matriz *))
+
+%--------------- ((( c.n ))) ----------------
+
+((( c.n ))) &
+((( c.texto|tex ))) &
+
+\textbf{((( c.resultado_etiqueta|tex )))} &
+
+((( celda(c.evidencia) ))) &
+
+((( celda(c.observacion) ))) &
+
+((( celda(c.recomendacion) ))) \\
+\hline
+((* endfor *))
+
+\end{longtable}
+
+\endgroup
+
+\newpage
+
+%================================================
+\section*{7. Resumen de resultados}
+%================================================
+
+\begin{longtable}{|L{8.0cm}|C{3.0cm}|C{3.0cm}|}
+
+\hline
+\rowcolor{grisclaro}
+
+\textbf{Resultado} &
+\textbf{Cantidad} &
+\textbf{Proporción} \\
+\hline
+((* for r in resumen.filas *))
+
+((( r.etiqueta|tex ))) &
+((( r.cantidad ))) &
+((( r.proporcion|tex ))) \\
+\hline
+((* endfor *))
+
+\rowcolor{grisclaro}
+
+\textbf{Total} &
+\textbf{((( resumen.total )))} &
+\textbf{100,00\%} \\
+\hline
+
+\end{longtable}
+
+{\footnotesize
+Nota: Las diferencias marginales en la suma de los
+porcentajes individuales corresponden al redondeo
+a dos decimales.
+}
+
+((( parrafos(resumen_parrafos|default([], true)) )))
+
+%================================================
+\section*{8. Clasificación de brechas}
+%================================================
+
+\begin{longtable}{|L{3.5cm}|L{12.5cm}|}
+
+\hline
+\rowcolor{grisclaro}
+
+\textbf{Clasificación} &
+\textbf{Descripción} \\
+\hline
+((* for b in pauta.clasificacion_brechas *))
+
+((( b.etiqueta|tex ))) &
+((( b.definicion|tex ))) \\
+\hline
+((* endfor *))
+
+\end{longtable}
+\newpage
+%------------------------------------------------
+\subsection*{8.1. Brechas críticas}
+%------------------------------------------------
+
+((* if brechas_criticas *))
+\begin{enumerate}[leftmargin=*]
+((* for b in brechas_criticas *))
+
+    \item \textbf{((( b.titulo|tex )))}
+
+    ((( parrafos(b.parrafos) )))
+((* endfor *))
+
+\end{enumerate}
+((* else *))
+No se identifican brechas críticas en los antecedentes revisados.
+((* endif *))
+
+%------------------------------------------------
+\subsection*{8.2. Brechas mayores}
+%------------------------------------------------
+
+((* if brechas_mayores *))
+\begin{itemize}[leftmargin=*]
+((* for b in brechas_mayores *))
+
+    \item ((( b|tex )))
+((* endfor *))
+
+\end{itemize}
+((* else *))
+No se identifican brechas mayores en los antecedentes revisados.
+((* endif *))
+((* if brechas_menores *))
+
+%------------------------------------------------
+\subsection*{8.3. Brechas menores}
+%------------------------------------------------
+
+\begin{itemize}[leftmargin=*]
+((* for b in brechas_menores *))
+
+    \item ((( b|tex )))
+((* endfor *))
+
+\end{itemize}
+((* endif *))
+
+%------------------------------------------------
+\subsection*{8.((( 4 if brechas_menores else 3 ))). Materias no verificables}
+%------------------------------------------------
+
+((* if no_verificables *))
+((( parrafos(no_verificables_intro|default('No se dispuso de antecedentes que permitan verificar:', true)) )))
+
+\begin{itemize}[leftmargin=*]
+((* for m in no_verificables *))
+
+    \item ((( m|tex )))
+((* endfor *))
+
+\end{itemize}
+((* else *))
+No se identifican materias no verificables por alcance documental.
+((* endif *))
+
+%================================================
+\section*{9. Evaluación global por dimensión}
+%================================================
+
+\begin{longtable}{|L{7.2cm}|C{3.5cm}|C{4.0cm}|}
+
+\hline
+\rowcolor{grisclaro}
+
+\textbf{Dimensión evaluada} &
+\textbf{Resultado} &
+\textbf{Nivel de brecha} \\
+\hline
+((* for d in dimensiones_eval *))
+
+((( d.nombre|tex ))) &
+((( d.resultado|tex ))) &
+((( d.nivel_brecha|tex ))) \\
+\hline
+((* endfor *))
+
+\end{longtable}
+\newpage
+%================================================
+\section*{10. Hallazgos y oportunidades de fortalecimiento}
+%================================================
+((* for h in hallazgos *))
+
+%------------------------------------------------
+\subsection*{10.((( loop.index ))). ((( h.titulo|tex )))}
+%------------------------------------------------
+((* for b in h.bloques *))
+((* if b.tipo == 'lista' *))
+
+\begin{itemize}[leftmargin=*]
+((* for i in b['items'] *))
+
+    \item ((( i|tex )))
+((* endfor *))
+
+\end{itemize}
+((* else *))
+
+((( b.texto|tex )))
+((* endif *))
+((* endfor *))
+((* endfor *))
+
+%================================================
+\section*{11. Resultado de la revisión}
+%================================================
+
+\begin{longtable}{|L{12.0cm}|C{3.0cm}|}
+
+\hline
+\rowcolor{grisclaro}
+
+\textbf{Resultado técnico-documental de los
+antecedentes revisados} &
+\textbf{Determinación} \\
+\hline
+((* for d in pauta.determinaciones *))
+
+((* if d.codigo == determinacion *))\textbf{((( d.etiqueta|tex )))} &
+\textbf{X}((* else *))((( d.etiqueta|tex ))) &
+((* endif *)) \\
+\hline
+((* endfor *))
+
+\end{longtable}
+
+((( parrafos(determinacion_parrafos|default([], true)) )))
+
+%================================================
+\section*{12. Conclusiones técnicas}
+%================================================
+
+((( parrafos(conclusiones_intro|default([], true)) )))
+((* if fortalezas *))
+
+Entre sus principales fortalezas se identifican:
+
+\begin{itemize}[leftmargin=*]
+((* for f in fortalezas *))
+
+    \item ((( f|tex )))
+((* endfor *))
+
+\end{itemize}
+((* endif *))
+
+((( parrafos(conclusiones_cierre|default([], true)) )))
+
+%================================================
+\section*{13. Resultado técnico-documental}
+%================================================
+
+((( parrafos(resultado_parrafos|default([], true)) )))
+
+\vspace{0.4cm}
+
+\begin{center}
+
+\fbox{
+\begin{minipage}{0.89\textwidth}
+
+\centering
+\vspace{0.25cm}
+
+{\large\textbf{RESULTADO DE LA REVISIÓN
+TÉCNICO-DOCUMENTAL}}
+
+\vspace{0.3cm}
+
+{\Large\textbf{((( determinacion_etiqueta|upper|tex )))}}
+
+\vspace{0.25cm}
+
+{\normalsize
+((( documentos_revisados_label|tex )))
+}
+((* if condicion_resultado *))
+
+\vspace{0.2cm}
+
+\textbf{((( condicion_resultado|tex )))}
+((* endif *))
+
+\vspace{0.25cm}
+
+\end{minipage}
+}
+
+\end{center}
+
+%================================================
+\section*{14. Recomendaciones}
+%================================================
+
+%------------------------------------------------
+\subsection*{14.1. Recomendaciones prioritarias}
+%------------------------------------------------
+
+\begin{enumerate}[leftmargin=*]
+((* for r in recomendaciones_prioritarias *))
+
+    \item ((( r|tex )))
+((* endfor *))
+
+\end{enumerate}
+((* if recomendaciones_complementarias *))
+
+%------------------------------------------------
+\subsection*{14.2. Recomendaciones complementarias}
+%------------------------------------------------
+
+\begin{enumerate}[leftmargin=*]
+((* for r in recomendaciones_complementarias *))
+
+    \item ((( r|tex )))
+((* endfor *))
+
+\end{enumerate}
+((* endif *))
+((* set sub = 3 if recomendaciones_complementarias else 2 *))
+((* if incluir_redaccion_aleatoriedad *))
+
+%------------------------------------------------
+\subsection*{14.((( sub ))). Propuesta de redacción:
+aleatoriedad de los controles}
+%------------------------------------------------
+((* set sub = sub + 1 *))
+
+Se propone considerar la incorporación de
+una disposición del siguiente tenor, sujeta
+a revisión y validación jurídica:
+
+\begin{quote}
+
+Los controles preventivos ordinarios de alcohol
+y drogas se efectuarán mediante mecanismos de
+selección aleatorios, objetivos, imparciales,
+despersonalizados y trazables, aplicados sobre
+un universo de personas trabajadoras previamente
+definido conforme a criterios de seguridad
+y prevención de riesgos.
+
+La selección individual de las personas
+trabajadoras no podrá quedar sujeta a decisiones
+discrecionales de jefaturas, supervisores u otros
+representantes del empleador.
+
+El universo de selección, porcentaje de
+muestreo, mecanismo de sorteo, fecha y
+responsables deberán quedar debidamente
+registrados.
+
+Los controles masivos, universales o dirigidos
+no constituirán modalidades ordinarias del
+programa preventivo.
+
+Cualquier modalidad distinta de la selección
+aleatoria deberá contar con fundamento objetivo,
+regulación previa y validación jurídica,
+sin perjuicio del estándar preventivo
+adoptado por la empresa.
+
+Excepcionalmente, podrán efectuarse controles
+individualizados por sospecha razonable o
+fundada, o por flagrancia de consumo,
+siempre que dichas circunstancias se encuentren
+expresamente reguladas en el Reglamento Interno
+de Orden, Higiene y Seguridad y en el
+procedimiento específico de alcohol y drogas.
+
+La activación de estas excepciones deberá
+sustentarse en antecedentes objetivos,
+observables, verificables y debidamente
+documentados.
+
+En ningún caso los controles podrán utilizarse
+como mecanismos de intimidación, discriminación,
+represalia, hostigamiento, vigilancia arbitraria
+o persecución de las personas trabajadoras.
+
+Durante todas las etapas del procedimiento
+se deberá garantizar el respeto de la dignidad,
+vida privada, honra, confidencialidad y
+derechos fundamentales de las personas.
+
+\end{quote}
+((* endif *))
+
+%------------------------------------------------
+\subsection*{14.((( sub ))). Condiciones para la ejecución
+de controles}
+%------------------------------------------------
+
+En caso de requerirse la prestación de servicios
+de testeo por parte de ACHS Servicios, se
+recomienda que el cliente defina y formalice
+previamente:
+
+\begin{itemize}[leftmargin=*]
+
+    \item Modalidades de control autorizadas.
+
+    \item Universo de personas elegibles.
+
+    \item Mecanismo y porcentaje de selección.
+
+    \item Panel de sustancias y matrices.
+
+    \item Puntos de corte aplicables.
+
+    \item Procedimiento de confirmación
+    y contramuestra.
+
+    \item Responsables de la recepción
+    de resultados.
+
+    \item Procedimiento frente a contingencias
+    operacionales.
+
+    \item Condiciones excepcionales de
+    testeo individualizado.
+
+\end{itemize}
+
+En caso de mantenerse disposiciones que
+representen riesgos técnico-documentales,
+se recomienda evaluar con las áreas jurídicas
+competentes la formalización de una carta
+de extensión o delimitación de responsabilidades.
+
+Dicho instrumento deberá precisar las
+responsabilidades del empleador respecto de
+la definición de las modalidades de control,
+selección de trabajadores, interpretación
+laboral de los resultados y aplicación de
+eventuales medidas disciplinarias.
+
+La formalización de este documento no
+sustituye el cumplimiento de las obligaciones
+legales ni subsana por sí misma las brechas
+técnicas identificadas.
+
+%================================================
+\section*{15. Referencias normativas complementarias}
+%================================================
+
+La presente revisión considera como marco
+normativo y técnico de referencia:
+
+\begin{itemize}[leftmargin=*]
+
+    \item Código del Trabajo, particularmente
+    los artículos 5, 153, 154, 154 bis y 184,
+    en lo pertinente a derechos fundamentales,
+    reglamentación interna, medidas de control,
+    reserva de información y deber de protección.
+
+    \item Ley N° 16.744, sobre accidentes del
+    trabajo y enfermedades profesionales.
+
+    \item Decreto Supremo N° 44, sobre gestión
+    preventiva de los riesgos laborales para
+    un entorno de trabajo seguro y saludable.
+
+    \item Ley N° 20.000, sobre tráfico ilícito
+    de estupefacientes y sustancias sicotrópicas,
+    en las materias que resulten pertinentes.
+
+    \item Decreto Supremo N° 867 del Ministerio
+    del Interior, relativo al reglamento
+    de la Ley N° 20.000.
+
+    \item Ley N° 19.628, sobre protección de
+    la vida privada, y normativa aplicable
+    al tratamiento de datos personales.
+
+    \item Ley N° 21.719, sobre protección
+    y tratamiento de datos personales,
+    considerando su entrada en vigencia
+    y disposiciones transitorias.
+
+    \item Ley N° 21.643, en lo pertinente
+    a la prevención del acoso laboral,
+    sexual y violencia en el trabajo.
+
+    \item Criterios administrativos de la
+    Dirección del Trabajo relativos a
+    medidas de control laboral, objetividad,
+    proporcionalidad, impersonalidad y
+    respeto de derechos fundamentales.
+
+\end{itemize}
+
+Las referencias anteriores constituyen un
+marco general de orientación y no reemplazan
+la revisión jurídica de las disposiciones
+específicas del cliente.
+
+%================================================
+\section*{16. Alcance y limitaciones del pronunciamiento}
+%================================================
+
+La presente revisión se limita a los
+antecedentes documentales proporcionados
+por \EmpresaEvaluada.
+
+No constituye una auditoría operacional,
+certificación de cumplimiento normativo,
+pronunciamiento jurídico ni autorización
+para ejecutar controles de alcohol y drogas.
+
+No se verificó la implementación efectiva
+de los mecanismos de selección, la
+participación de ministros de fe, los
+registros de toma de muestras, los contratos
+con laboratorios, los procedimientos de
+custodia ni la aplicación de medidas
+disciplinarias.
+((* for l in limitaciones_adicionales|default([], true) *))
+
+((( l|tex )))
+((* endfor *))
+
+Las conclusiones deberán ser interpretadas
+considerando las versiones documentales
+revisadas y el estándar técnico de evaluación
+aplicado.
+
+Cualquier modificación posterior de los
+antecedentes deberá ser objeto de una
+nueva revisión cuando afecte las materias
+evaluadas.
+
+\vspace{1.5cm}
+
+\begin{center}
+
+\rule{8cm}{0.5pt}\\[0.15cm]
+
+\textbf{\Revisor}\\
+\AreaRevisora\\
+Programa de Alcohol y Drogas
+
+\end{center}
+
+\end{document}

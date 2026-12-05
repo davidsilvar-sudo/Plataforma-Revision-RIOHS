@@ -1,0 +1,10 @@
+# Conversión de documentos
+pymupdf4llm
+mammoth
+markdownify
+
+# Generación del instrumento técnico
+jinja2
+
+# Opcional (pesado, instala PyTorch): solo para A&D_DocumentConverter.py
+# docling

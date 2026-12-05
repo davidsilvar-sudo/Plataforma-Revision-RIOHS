@@ -1,0 +1,78 @@
+{
+  "pauta": {
+    "nombre": "Instrumento Técnico de Verificación — Prevención y Control de Alcohol y Drogas",
+    "version": "2026-12",
+    "origen": "pauta actualizada.txt (revisión de diciembre de 2026). Texto de los criterios copiado literal; no modificar sin crear una nueva versión."
+  },
+
+  "resultados": [
+    {"codigo": "CUMPLE", "etiqueta": "Cumple", "definicion": "El requisito se encuentra incorporado de manera clara, expresa y verificable en los antecedentes revisados."},
+    {"codigo": "CUMPLE_PARCIAL", "etiqueta": "Cumple parcial", "definicion": "El requisito se encuentra incorporado, pero presenta una oportunidad de precisión, consistencia, desarrollo procedimental o fortalecimiento documental."},
+    {"codigo": "NO_CUMPLE", "etiqueta": "No cumple", "definicion": "El requisito corresponde al alcance de la pauta aplicada, pero no se encuentra incorporado o la evidencia documental disponible resulta insuficiente."},
+    {"codigo": "NO_VERIFICABLE", "etiqueta": "No verificable por alcance documental", "definicion": "El requisito no puede evaluarse con los antecedentes disponibles. Esta clasificación no implica incumplimiento."},
+    {"codigo": "NO_APLICA", "etiqueta": "No aplica", "definicion": "El requisito no resulta aplicable según la naturaleza de la materia o de la documentación examinada."}
+  ],
+
+  "clasificacion_brechas": [
+    {"codigo": "CRITICA", "etiqueta": "Crítica", "definicion": "Brecha que compromete la confiabilidad analítica, objetividad, trazabilidad o protección de derechos y que requiere resolución previa a la aplicación del mecanismo de control afectado."},
+    {"codigo": "MAYOR", "etiqueta": "Mayor", "definicion": "Brecha que afecta la claridad, consistencia, desarrollo procedimental o interpretación de la regulación y requiere ajuste documental."},
+    {"codigo": "MENOR", "etiqueta": "Menor", "definicion": "Brecha de precisión o desarrollo documental cuya corrección mejora la calidad técnica y operativa del programa."},
+    {"codigo": "NO_VERIFICABLE", "etiqueta": "No verificable", "definicion": "Materia cuya evaluación depende de antecedentes no disponibles y respecto de la cual no corresponde establecer una conclusión definitiva."}
+  ],
+
+  "determinaciones": [
+    {"codigo": "SUFICIENTE", "etiqueta": "Antecedentes con estructura técnica suficiente y recomendaciones menores"},
+    {"codigo": "SUBSANABLE", "etiqueta": "Antecedentes con brechas técnico-documentales subsanables"},
+    {"codigo": "AJUSTES_RELEVANTES", "etiqueta": "Antecedentes que requieren ajustes técnicos previos relevantes"},
+    {"codigo": "ACTUALIZACION_INTEGRAL", "etiqueta": "Antecedentes que requieren actualización integral"}
+  ],
+
+  "criterios": [
+    {"n": 1, "dimension": "D02", "texto": "Existe un apartado específico que regula la prevención y control del consumo de alcohol y drogas."},
+    {"n": 2, "dimension": "D01", "texto": "El documento establece una finalidad preventiva vinculada a seguridad y salud de las personas trabajadoras."},
+    {"n": 3, "dimension": "D03", "texto": "Se definen conceptos y responsables relevantes para la ejecución del programa."},
+    {"n": 4, "dimension": "D04", "texto": "El alcance del procedimiento respecto de trabajadores propios, contratistas, subcontratistas y terceros se encuentra claramente definido."},
+    {"n": 5, "dimension": "D05", "texto": "Se encuentran definidos los principales tipos de controles aplicables."},
+    {"n": 6, "dimension": "D06", "texto": "La selección para controles aleatorios utiliza mecanismos objetivos e imparciales."},
+    {"n": 7, "dimension": "D07", "texto": "Se encuentran establecidos criterios para controles posteriores a accidentes o incidentes."},
+    {"n": 8, "dimension": "D08", "texto": "El control por causa razonable o sospecha fundada cuenta con criterios y registro documental."},
+    {"n": 9, "dimension": "D09", "texto": "Se establecen condiciones mínimas de privacidad, comodidad, higiene y seguridad para la ejecución del control."},
+    {"n": 10, "dimension": "D10", "texto": "Se identifican las matrices o medios que podrán utilizarse para detectar alcohol y drogas."},
+    {"n": 11, "dimension": "D10", "texto": "Existe correspondencia documental entre sustancias consideradas, matriz, método de análisis y punto de corte."},
+    {"n": 12, "dimension": "D11", "texto": "El procedimiento distingue claramente entre screening o prueba primaria y resultado confirmatorio."},
+    {"n": 13, "dimension": "D10", "texto": "Los puntos de corte utilizados se encuentran definidos y son trazables."},
+    {"n": 14, "dimension": "D11", "texto": "Se regula la confirmación y contramuestra frente a resultados preliminares positivos."},
+    {"n": 15, "dimension": "D12", "texto": "Se establecen requisitos suficientes de identificación, conservación, custodia y trazabilidad de las muestras."},
+    {"n": 16, "dimension": "D12", "texto": "Se contemplan medidas de confidencialidad y comunicación restringida de los resultados."},
+    {"n": 17, "dimension": "D13", "texto": "Existe un procedimiento claro y consistente para trabajadores bajo tratamiento con medicamentos psicotrópicos."},
+    {"n": 18, "dimension": "D14", "texto": "Se encuentra definido el actuar frente a ausencia injustificada, adulteración o rechazo al control."},
+    {"n": 19, "dimension": "D14", "texto": "Existe coherencia entre las consecuencias disciplinarias asociadas a A&D y el régimen general de sanciones del RIOHS."},
+    {"n": 20, "dimension": "D15", "texto": "Existe coherencia integral entre las disposiciones A&D y las demás obligaciones, prohibiciones, procedimientos y disposiciones generales del RIOHS."},
+    {"n": 21, "dimension": "D16", "texto": "Los controles preventivos se establecen como aleatorios y despersonalizados, restringiendo los controles individualizados a sospecha fundada o flagrancia debidamente reguladas, para prevenir selección arbitraria, discriminación o persecución laboral."}
+  ],
+
+  "dimensiones": [
+    {"codigo": "D01", "nombre": "Base preventiva A&D"},
+    {"codigo": "D02", "nombre": "Estructura específica A&D"},
+    {"codigo": "D03", "nombre": "Definiciones y responsabilidades"},
+    {"codigo": "D04", "nombre": "Alcance de trabajadores y terceros"},
+    {"codigo": "D05", "nombre": "Tipos de control y causales"},
+    {"codigo": "D06", "nombre": "Mecanismo de selección aleatoria"},
+    {"codigo": "D07", "nombre": "Controles post-accidente o incidente"},
+    {"codigo": "D08", "nombre": "Sospecha razonable y flagrancia"},
+    {"codigo": "D09", "nombre": "Privacidad y toma de muestra"},
+    {"codigo": "D10", "nombre": "Matrices, sustancias y puntos de corte"},
+    {"codigo": "D11", "nombre": "Screening, confirmación y contramuestra"},
+    {"codigo": "D12", "nombre": "Cadena de custodia y resultados"},
+    {"codigo": "D13", "nombre": "Medicamentos prescritos"},
+    {"codigo": "D14", "nombre": "Régimen disciplinario"},
+    {"codigo": "D15", "nombre": "Coherencia transversal del RIOHS"},
+    {"codigo": "D16", "nombre": "Aleatoriedad y prevención de persecución laboral"}
+  ],
+
+  "regla_resultado_dimension": {
+    "descripcion": "El resultado de una dimensión con varios criterios es el más desfavorable de ellos, en este orden: No cumple > Cumple parcial > No verificable > Cumple. 'No aplica' se ignora, salvo que todos los criterios de la dimensión sean 'No aplica'. El nivel de brecha de la dimensión lo confirma el revisor.",
+    "orden_severidad": ["NO_CUMPLE", "CUMPLE_PARCIAL", "NO_VERIFICABLE", "CUMPLE", "NO_APLICA"],
+    "fuente": "Confirmada por el revisor (05-12-2026). Coincide con el caso Softys (D10 = No cumple con criterios 10 parcial, 11 y 13 no cumple)."
+  }
+}

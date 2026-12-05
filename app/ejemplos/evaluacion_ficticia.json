@@ -1,0 +1,57 @@
+{
+  "_nota": "Caso FICTICIO para pruebas de la plantilla. No corresponde a ningún cliente real.",
+  "empresa": "EMPRESA DEMO S.A.",
+  "fecha_revision": "5 de diciembre de 2026",
+  "revisor": "Revisor de prueba",
+  "documento_principal": {
+    "nombre": "Reglamento Interno de Orden, Higiene y Seguridad, versión demo_v1",
+    "descripcion": "Reglamento Interno de Orden, Higiene y Seguridad de Empresa Demo S.A., versión demo_v1"
+  },
+  "documentos_complementarios": [
+    {"nombre": "Política de Alcohol & Drogas, versión 2", "descripcion": "Política de Prevención de Alcohol & Drogas, versión 2, de 8 páginas"}
+  ],
+  "riohs_completo": "Sí. Se dispuso del contenido completo del RIOHS.",
+  "consideracion_especial": ["Caso de prueba con 100% de texto ficticio para validar el escapado de caracteres: & % $ # _ { } ~ ^."],
+  "criterios": [
+    {"n": 1, "resultado": "CUMPLE", "evidencia": "RIOHS, Título X.", "observacion": "Existe apartado específico A&D.", "recomendacion": "Mantener."},
+    {"n": 2, "resultado": "CUMPLE", "evidencia": "RIOHS, art. 50.", "observacion": "Finalidad preventiva expresa.", "recomendacion": "Mantener."},
+    {"n": 3, "resultado": "CUMPLE_PARCIAL", "evidencia": "RIOHS, art. 51.", "observacion": "Faltan definiciones técnicas.", "recomendacion": "Complementar glosario."},
+    {"n": 4, "resultado": "NO_VERIFICABLE", "evidencia": "No proporcionado.", "observacion": "No se entregó reglamento de contratistas.", "recomendacion": "Solicitar reglamento especial."},
+    {"n": 5, "resultado": "CUMPLE_PARCIAL", "evidencia": "RIOHS, art. 52.", "observacion": "Tipos de control enunciados sin causales.", "recomendacion": "Definir modalidades."},
+    {"n": 6, "resultado": "CUMPLE", "evidencia": "RIOHS, art. 53.", "observacion": "Sorteo electrónico con ministro de fe.", "recomendacion": "Registrar actas."},
+    {"n": 7, "resultado": "NO_CUMPLE", "evidencia": "Sin referencia.", "observacion": "No se regula control post-accidente.", "recomendacion": "Declarar exclusión o regular."},
+    {"n": 8, "resultado": "CUMPLE_PARCIAL", "evidencia": "Política, num. 4.", "observacion": "Sospecha definida sin registro.", "recomendacion": "Incorporar registro."},
+    {"n": 9, "resultado": "CUMPLE_PARCIAL", "evidencia": "RIOHS, art. 54.", "observacion": "Privacidad sin condiciones sanitarias.", "recomendacion": "Establecer condiciones."},
+    {"n": 10, "resultado": "CUMPLE_PARCIAL", "evidencia": "RIOHS, art. 55.", "observacion": "Matrices abiertas.", "recomendacion": "Delimitar matrices."},
+    {"n": 11, "resultado": "NO_CUMPLE", "evidencia": "RIOHS, art. 55.", "observacion": "Sin tabla sustancia/matriz/corte.", "recomendacion": "Incorporar tabla técnica."},
+    {"n": 12, "resultado": "CUMPLE_PARCIAL", "evidencia": "RIOHS, art. 56.", "observacion": ["Distingue screening y confirmación.", "Presume positivo ante rechazo."], "recomendacion": "Eliminar presunción."},
+    {"n": 13, "resultado": "NO_CUMPLE", "evidencia": "RIOHS, art. 56.", "observacion": "Sin puntos de corte.", "recomendacion": "Definir valores y unidades."},
+    {"n": 14, "resultado": "CUMPLE_PARCIAL", "evidencia": "RIOHS, art. 57.", "observacion": "Confunde contramuestra y confirmación.", "recomendacion": "Diferenciar conceptos."},
+    {"n": 15, "resultado": "CUMPLE_PARCIAL", "evidencia": "RIOHS, art. 58.", "observacion": "Cadena de custodia sin etapas.", "recomendacion": "Formalizar etapas."},
+    {"n": 16, "resultado": "CUMPLE_PARCIAL", "evidencia": "RIOHS, art. 59.", "observacion": "Confidencialidad general.", "recomendacion": "Matriz de acceso."},
+    {"n": 17, "resultado": "CUMPLE_PARCIAL", "evidencia": "Política, num. 6.", "observacion": "Sin flujo de medicamentos.", "recomendacion": "Procedimiento confidencial."},
+    {"n": 18, "resultado": "CUMPLE_PARCIAL", "evidencia": "RIOHS, art. 60.", "observacion": "Contingencias no diferenciadas.", "recomendacion": "Regular cada contingencia."},
+    {"n": 19, "resultado": "CUMPLE_PARCIAL", "evidencia": "RIOHS, art. 61.", "observacion": "Remisión general a sanciones.", "recomendacion": "Armonizar."},
+    {"n": 20, "resultado": "CUMPLE_PARCIAL", "evidencia": "RIOHS, varios.", "observacion": "Diferencias entre instrumentos.", "recomendacion": "Armonizar."},
+    {"n": 21, "resultado": "CUMPLE_PARCIAL", "evidencia": "RIOHS, art. 53.", "observacion": "Porcentaje de selección sin límite (ej. 10% a 50%).", "recomendacion": "Definir universo y porcentaje."}
+  ],
+  "niveles_brecha": {"D01": "Sin brecha relevante", "D10": "Crítica", "D11": "Crítica"},
+  "brechas_criticas": [{"titulo": "Ausencia de puntos de corte.", "parrafos": ["No existe tabla técnica."]}],
+  "brechas_mayores": ["Modalidades de control incompletas."],
+  "no_verificables": ["Reglamento especial de contratistas."],
+  "hallazgos": [
+    {"titulo": "Aleatoriedad", "bloques": [
+      {"tipo": "parrafo", "texto": "Se contempla sorteo electrónico."},
+      {"tipo": "lista", "items": ["Definir universo.", "Definir porcentaje."]}
+    ]}
+  ],
+  "determinacion": "AJUSTES_RELEVANTES",
+  "determinacion_parrafos": ["Se requieren ajustes en puntos de corte."],
+  "conclusiones_intro": ["Empresa Demo dispone de antecedentes base."],
+  "fortalezas": ["Sorteo con ministro de fe."],
+  "resultado_parrafos": ["Se identifican brechas relevantes."],
+  "documentos_revisados_label": "RIOHS y Política de Alcohol & Drogas",
+  "condicion_resultado": "Sujeto a resolución de brechas críticas y validación jurídica.",
+  "recomendaciones_prioritarias": ["Incorporar tabla técnica de puntos de corte."],
+  "recomendaciones_complementarias": ["Solicitar reglamento de contratistas."]
+}

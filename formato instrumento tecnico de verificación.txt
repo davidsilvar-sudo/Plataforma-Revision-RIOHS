@@ -1,0 +1,225 @@
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage[spanish]{babel}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.3}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\includegraphics[height=1.2cm]{Logo achs servicios.png}}
+\rhead{\footnotesize Instrumento Técnico de Verificación A\&D}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{document}
+
+\vspace*{0.8cm}
+
+\begin{center}
+{\Large\textbf{INSTRUMENTO TÉCNICO DE VERIFICACIÓN}}\\[0.2cm]
+{\large Cumplimiento Normativo de RIOHS, Políticas y Procedimientos sobre Alcohol y Drogas}\\[0.3cm]
+\rule{\textwidth}{0.4pt}
+\end{center}
+
+\section*{1. Objetivo}
+
+El presente instrumento tiene por finalidad verificar, de manera objetiva, eficiente y trazable, el grado de cumplimiento documental y procedimental de una empresa respecto de la gestión preventiva del consumo de alcohol y drogas en los lugares de trabajo.
+
+\section*{2. Alcance}
+
+Este instrumento aplica a la revisión de:
+
+\begin{itemize}[leftmargin=*]
+    \item Reglamento Interno de Orden, Higiene y Seguridad.
+    \item Política de alcohol y drogas.
+    \item Procedimientos de testeo o control.
+    \item Programas preventivos asociados.
+    \item Comunicaciones formales a trabajadores propios y contratistas.
+    \item Evidencias documentales de implementación.
+\end{itemize}
+\newpage
+\section*{3. Antecedentes de la revisión}
+
+\begin{longtable}{|p{5cm}|p{10cm}|}
+\hline
+\textbf{Antecedente} & \textbf{Información} \\
+\hline
+Fecha de revisión & \\
+\hline
+Empresa evaluada & \\
+\hline
+Documento revisado & \\
+\hline
+Versión o fecha del documento & \\
+\hline
+Revisor/a & \\
+\hline
+Área solicitante & \\
+\hline
+Observaciones generales & \\
+\hline
+\end{longtable}
+
+\section*{4. Criterios de evaluación}
+
+\begin{longtable}{|p{3.5cm}|p{11.5cm}|}
+\hline
+\textbf{Resultado} & \textbf{Definición} \\
+\hline
+Cumple & El requisito se encuentra incorporado de manera clara, expresa y verificable en el documento revisado. \\
+\hline
+Cumple parcial & El requisito se encuentra mencionado, pero de forma incompleta, ambigua o sin suficiente desarrollo procedimental. \\
+\hline
+No cumple & El requisito no se encuentra incorporado en el documento revisado o no existe evidencia documental suficiente. \\
+\hline
+No aplica & El requisito no resulta exigible según el alcance, naturaleza de la operación o documentación revisada. \\
+\hline
+\end{longtable}
+\newpage
+\section*{5. Matriz de verificación}
+
+\footnotesize
+\begin{longtable}{|p{0.7cm}|p{5.8cm}|p{1.4cm}|p{1.7cm}|p{1.6cm}|p{3.8cm}|}
+\hline
+\textbf{N°} & \textbf{Criterio de verificación} & \textbf{Cumple} & \textbf{Parcial} & \textbf{No cumple} & \textbf{Observaciones / evidencia} \\
+\hline
+1 & Existe una política, procedimiento o apartado específico que regule la prevención y control del consumo de alcohol y drogas. & & & & \\
+\hline
+2 & La política o procedimiento se encuentra incorporado o referenciado formalmente en el RIOHS. & & & & \\
+\hline
+3 & El documento establece prohibiciones claras respecto del consumo, porte, ingreso o prestación de servicios bajo efectos de alcohol, drogas, estupefacientes o sustancias psicotrópicas. & & & & \\
+\hline
+4 & Se indica que los controles o testeos podrán realizarse sin aviso previo, cuando corresponda según el procedimiento definido por la empresa. & & & & \\
+\hline
+5 & Se establece que la selección de trabajadores para controles preventivos o aleatorios se realizará mediante un mecanismo objetivo, imparcial y no discriminatorio. & & & & \\
+\hline
+6 & El procedimiento indica si aplica a trabajadores propios, contratistas, subcontratistas, visitas u otros terceros presentes en las instalaciones. & & & & \\
+\hline
+7 & Se evidencia que el proceso ha sido comunicado formalmente a los trabajadores alcanzados por la política o procedimiento. & & & & \\
+\hline
+8 & La empresa define expresamente las matrices biológicas que podrán ser utilizadas para el testeo, tales como alcohol espirado, saliva, fluido oral u orina. & & & & \\
+\hline
+9 & Se establecen condiciones mínimas de infraestructura para realizar el procedimiento resguardando privacidad, confidencialidad y dignidad del trabajador. & & & & \\
+\hline
+10 & El procedimiento distingue entre prueba de screening o detección preliminar y análisis confirmatorio, cuando corresponda. & & & & \\
+\hline
+11 & Se contempla el uso de contramuestra o confirmación de laboratorio frente a resultados no negativos o presuntivamente positivos. & & & & \\
+\hline
+12 & Se define que la contramuestra debe corresponder, preferentemente, a la misma matriz biológica evaluada inicialmente, cuando ello sea técnicamente posible. & & & & \\
+\hline
+13 & Se establecen canales formales de comunicación de resultados, resguardando la confidencialidad de la información sensible del trabajador. & & & & \\
+\hline
+14 & Se identifica un interlocutor válido o responsable interno para la coordinación del proceso de testeo y recepción de resultados. & & & & \\
+\hline
+15 & Se encuentra definido el actuar de la empresa frente a resultados confirmados positivos. & & & & \\
+\hline
+16 & Se establece un procedimiento frente a la negativa injustificada del trabajador a someterse a un test de alcohol y/o drogas. & & & & \\
+\hline
+17 & Se contempla la participación de una empresa externa, laboratorio, organismo técnico o prestador autorizado para la ejecución de testeos, cuando corresponda. & & & & \\
+\hline
+18 & El documento establece responsabilidades internas asociadas al programa, tales como RR.HH., Prevención de Riesgos, jefaturas, supervisores u otras áreas. & & & & \\
+\hline
+19 & Se considera la ejecución de actividades preventivas, tales como charlas, campañas, difusión, capacitación o sensibilización. & & & & \\
+\hline
+20 & Se evidencia coherencia entre la política, el RIOHS, el procedimiento operativo y las medidas disciplinarias o preventivas definidas por la empresa. & & & & \\
+\hline
+\end{longtable}
+\normalsize
+
+\section*{6. Clasificación de brechas}
+
+\begin{longtable}{|p{3.5cm}|p{11.5cm}|}
+\hline
+\textbf{Clasificación} & \textbf{Descripción} \\
+\hline
+Crítica & Brecha que impide ejecutar controles de alcohol y drogas con respaldo documental suficiente o que expone a la empresa a un riesgo legal, laboral o reputacional relevante. \\
+\hline
+Mayor & Brecha que afecta la claridad, trazabilidad o consistencia del procedimiento, pero que puede ser corregida mediante ajustes documentales específicos. \\
+\hline
+Menor & Brecha formal o de redacción que no impide la aplicación del programa, pero cuya corrección mejora la calidad técnica del documento. \\
+\hline
+\end{longtable}
+
+\section*{7. Evaluación global}
+
+\begin{longtable}{|p{7cm}|p{4cm}|p{4cm}|}
+\hline
+\textbf{Dimensión evaluada} & \textbf{Resultado} & \textbf{Nivel de brecha} \\
+\hline
+Cumplimiento documental en RIOHS & & \\
+\hline
+Existencia y claridad de política A\&D & & \\
+\hline
+Procedimiento de testeo & & \\
+\hline
+Confidencialidad y resguardo de información & & \\
+\hline
+Gestión frente a resultados positivos & & \\
+\hline
+Comunicación e implementación & & \\
+\hline
+Prevención y sensibilización & & \\
+\hline
+\end{longtable}
+
+\section*{8. Resultado de la revisión}
+
+\begin{longtable}{|p{8cm}|p{7cm}|}
+\hline
+\textbf{Resultado general} & \textbf{Marcar / fundamentar} \\
+\hline
+Cumplimiento adecuado & \\
+\hline
+Cumplimiento parcial con brechas subsanables & \\
+\hline
+No recomendable iniciar controles sin ajustes previos & \\
+\hline
+Requiere actualización documental integral & \\
+\hline
+\end{longtable}
+
+\section*{9. Conclusiones técnicas}
+
+De acuerdo con la revisión documental efectuada, se concluye que la empresa presenta el siguiente estado de cumplimiento respecto de la gestión preventiva y procedimental asociada al consumo de alcohol y drogas:
+
+\vspace{4cm}
+\newpage
+\section*{10. Recomendaciones}
+
+Se recomienda a la empresa implementar las siguientes acciones de mejora, según corresponda:
+
+\begin{enumerate}[leftmargin=*]
+    \item Incorporar o reforzar en el RIOHS las disposiciones relativas a alcohol y drogas.
+    \item Formalizar el procedimiento de testeo, indicando alcance, responsables, metodología y canales de comunicación.
+    \item Definir expresamente el uso de empresas externas o laboratorios para la ejecución de controles, si corresponde.
+    \item Establecer mecanismos de resguardo de confidencialidad, privacidad y trazabilidad.
+    \item Regular el procedimiento frente a resultados confirmados positivos y frente a negativa del trabajador.
+    \item Comunicar formalmente el programa a trabajadores propios y contratistas.
+    \item Implementar actividades preventivas periódicas, tales como sensibilizaciones, capacitaciones o campañas informativas.
+\end{enumerate}
+
+\vspace{1.5cm}
+
+\begin{flushright}
+    \includegraphics[width=4.5cm]{firma david.png}\\[-0.2cm]
+    \rule{6.5cm}{0.4pt}\\
+    \textbf{David Silva}\\
+    ACHS Servicios
+\end{flushright}
+
+\end{document}
