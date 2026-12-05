@@ -1,0 +1,25 @@
+# Lista blanca: se ignora TODO por defecto.
+# Solo se versiona lo que se permite explícitamente abajo.
+*
+!*/
+
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+!/convertir_riohs.py
+!/A&D_DocumentConverter.py
+!/formato instrumento tecnico de verificación.txt
+!/Formato_Instrumento_Revision_Tecnica_Base.tex
+!/Logo achs servicios.png
+!/requirements.txt
+!/.devcontainer/
+!/.devcontainer/**
+!/app/
+!/app/**
+
+/app/**/.env
+/app/**/uploads/
+/app/**/*.pdf
+__pycache__/
+*.pyc
+/_SUBIR_A_GITHUB/
